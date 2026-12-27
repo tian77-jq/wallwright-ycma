@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Wallwright Chapter Zero — the opening chapter of the wall-drawing game. 5 rooms, 5–8 minutes, one first line." />
+    <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
+    <title>Wallwright · 第零章 墨未干时</title>
+    <style>html,body{background:#05060a;height:100%;margin:0;overflow:hidden}#game{width:100vw;height:100vh;display:block}#zero-intro{z-index:10;box-sizing:border-box;color:#e6f0f5;text-align:center;cursor:pointer;background:radial-gradient(circle at 50% 35%,#11222e 0%,#05060a 70%);flex-direction:column;justify-content:center;align-items:center;gap:18px;padding:24px;font-family:system-ui,PingFang SC,Microsoft YaHei,sans-serif;display:flex;position:fixed;inset:0}#zero-intro h1{letter-spacing:.08em;color:#f2e6bd;margin:0;font-size:clamp(26px,5vw,46px)}#zero-intro .en{letter-spacing:.18em;color:#7fa3b5;text-transform:uppercase;font-size:13px}#zero-intro p{color:#cfdde5;margin:4px 0;font-size:clamp(14px,2vw,19px);line-height:1.9}#zero-intro .enbody{color:#7f97a6;font-size:clamp(12px,1.5vw,14px);line-height:1.7}#zero-intro button{letter-spacing:.06em;color:#0a1118;cursor:pointer;background:#f2e6bd;border:0;border-radius:999px;margin-top:14px;padding:12px 30px;font-family:inherit;font-size:17px}#zero-intro>:not(#zero-3d){z-index:3;position:relative}#zero-intro small{color:#9ab2c0;text-shadow:0 1px 6px #05060a;font-size:12px}#zero-intro label{color:#9fb8c6;cursor:pointer;align-items:center;gap:6px;font-size:13px;display:inline-flex}#zero-intro label input{accent-color:#f2e6bd}#zero-intro:before{content:"";pointer-events:none;z-index:2;background:radial-gradient(at 50% 120%,#1fd8c838,#0000 62%),repeating-linear-gradient(90deg,#122c3ad9 0 46px,#08141ce6 46px 50px),linear-gradient(#0000,#071119);height:24vh;animation:2.4s ease-out both inkRise;position:absolute;bottom:0;left:0;right:0;-webkit-mask-image:linear-gradient(#0000,#000 32%);mask-image:linear-gradient(#0000,#000 32%)}#zero-intro:after{content:"";pointer-events:none;z-index:2;background:radial-gradient(circle at 22% 18%,#78b4c814,#0000 40%),radial-gradient(circle at 78% 12%,#f2e6bd12,#0000 38%);position:absolute;inset:0}#zero-intro h1{text-shadow:0 0 28px #f2e6bd40;animation:1.2s ease-out both inkFade}#zero-intro button{transition:transform .18s,box-shadow .18s;box-shadow:0 0 #f2e6bd00}#zero-intro button:hover{transform:translateY(-2px);box-shadow:0 8px 28px #f2e6bd47}@keyframes inkFade{0%{opacity:0;letter-spacing:.22em;transform:translateY(10px)}to{opacity:1;transform:none}}@keyframes inkRise{0%{opacity:0;transform:translateY(40px)}to{opacity:1;transform:none}}@keyframes gavelStrike{0%{transform:rotate(-28deg)translateY(-12px)}55%{transform:rotate(-4deg)}72%{transform:rotate(2deg)translateY(2px)}to{transform:rotate(-6deg)}}@keyframes sealIn{0%{opacity:0;transform:scale(1.6)rotate(-12deg)}to{opacity:.92;transform:scale(1)rotate(-8deg)}}#zero-opening{z-index:25;pointer-events:none;background:radial-gradient(circle at 50% 44%,#123642 0%,#081118 48%,#040509 100%);flex-direction:column;justify-content:center;align-items:center;gap:10px;display:none;position:fixed;inset:0;overflow:hidden}#zero-opening.on{animation:2.3s ease-in forwards zoFade;display:flex}#zero-opening.force-on{opacity:1!important;animation:none!important;display:flex!important}#zero-opening .zo-wash{opacity:.75;filter:blur(8px);background:radial-gradient(at 22% 68%,#3ef0d829,#0000 42%),radial-gradient(at 78% 28%,#f2e6bd1f,#0000 40%),radial-gradient(at 60% 82%,#0a44588c,#0000 52%);animation:2.2s ease-out both zoWash;position:absolute;inset:-10%}#zero-opening .zo-brush{z-index:2;width:min(76vw,920px);height:150px;position:relative;overflow:visible}#zero-opening .zo-brush path{fill:none;stroke:#6ff0e0;stroke-linecap:round;stroke-dasharray:1300;stroke-dashoffset:1300px;filter:drop-shadow(0 0 12px #50e6d7d9);animation:.9s cubic-bezier(.3,.7,.2,1) forwards zoDraw}#zero-opening .zo-brush path.zo-brush-thin{stroke:#f2e6bd;stroke-width:2px;opacity:.5;stroke-dasharray:240;stroke-dashoffset:240px;filter:none;animation:1.1s ease-out .2s forwards zoDraw}#zero-opening .zo-title{z-index:2;letter-spacing:.5em;color:#f2e6bd;text-shadow:0 0 26px #f2e6bd59;opacity:0;margin-top:-8px;padding-left:.5em;font-family:system-ui,PingFang SC,Microsoft YaHei,sans-serif;font-size:clamp(30px,5vw,52px);font-weight:700;animation:1.5s ease-out .32s forwards zoTitle;position:relative}#zero-opening .zo-sub{z-index:2;letter-spacing:.42em;color:#9fd7d0;opacity:0;padding-left:.42em;font-family:system-ui,PingFang SC,Microsoft YaHei,sans-serif;font-size:clamp(12px,1.4vw,15px);animation:1.2s ease-out .72s forwards zoSub;position:relative}#zero-opening .zo-seal{z-index:3;color:#c8382f;letter-spacing:.16em;writing-mode:vertical-rl;opacity:0;background:#05060a59;border:2px solid #c8382f;border-radius:4px;padding:6px 9px;font-size:clamp(13px,1.5vw,17px);font-weight:800;animation:.42s cubic-bezier(.2,1.3,.4,1) .98s forwards zoSeal;position:absolute;bottom:24%;right:16%;transform:rotate(-8deg)scale(1.7)}#zero-opening .zo-drops i{opacity:0;background:#8ff5e9;border-radius:50%;width:5px;height:5px;animation:.8s ease-out forwards zoDrop;position:absolute;top:46%;left:50%;box-shadow:0 0 8px #50e6d7cc}#zero-opening .zo-drops i:first-child{--dx:-150px;--dy:-58px;animation-delay:.24s}#zero-opening .zo-drops i:nth-child(2){--dx:128px;--dy:-72px;animation-delay:.3s}#zero-opening .zo-drops i:nth-child(3){--dx:-84px;--dy:46px;animation-delay:.36s}#zero-opening .zo-drops i:nth-child(4){--dx:192px;--dy:30px;animation-delay:.42s}#zero-opening .zo-drops i:nth-child(5){--dx:52px;--dy:58px;animation-delay:.48s}@keyframes zoDraw{to{stroke-dashoffset:0}}@keyframes zoTitle{0%{opacity:0;letter-spacing:.9em;transform:translateY(8px)}to{opacity:1;letter-spacing:.5em;transform:none}}@keyframes zoSub{0%{opacity:0;letter-spacing:.8em}to{opacity:.92;letter-spacing:.42em}}@keyframes zoSeal{to{opacity:.95;transform:rotate(-8deg)scale(1)}}@keyframes zoDrop{0%{opacity:.9;transform:translate(0)scale(1)}to{opacity:0;transform:translate(var(--dx), var(--dy)) scale(.3)}}@keyframes zoWash{0%{opacity:0;transform:scale(1.12)}55%{opacity:.85}to{opacity:.7;transform:scale(1)}}@keyframes zoFade{0%{opacity:1}66%{opacity:1}to{opacity:0}}#zero-end{z-index:12;color:#e6f0f5;cursor:pointer;text-align:center;background:radial-gradient(circle at 50% 42%,#173c4c 0%,#070e14 46%,#040509 100%);flex-direction:column;justify-content:center;align-items:center;gap:14px;font-family:system-ui,PingFang SC,Microsoft YaHei,sans-serif;display:none;position:fixed;inset:0;overflow:hidden}#zero-end>:not(.ze-bg):not(.ze-ring):not(.ze-ring2){z-index:2;position:relative}#zero-end .ze-bg{z-index:1;opacity:.8;background:radial-gradient(at 50% 120%,#3ef0d838,#0000 62%),repeating-linear-gradient(90deg,#143644e6 0 64px,#071219f0 64px 70px),repeating-linear-gradient(0deg,#143644e6 0 30px,#071219f0 30px 35px),linear-gradient(#0000,#061019);height:27vh;animation:1.15s cubic-bezier(.2,.8,.25,1) .1s both zeWallRise;position:absolute;bottom:0;left:0;right:0;-webkit-mask-image:linear-gradient(#0000,#000 34%);mask-image:linear-gradient(#0000,#000 34%)}#zero-end .ze-ring,#zero-end .ze-ring2{z-index:1;opacity:0;pointer-events:none;border:2px solid #f2e6bd8c;border-radius:50%;width:190px;height:190px;margin-top:-150px;position:absolute}#zero-end .ze-ring{animation:1.1s ease-out .38s both zeRing}#zero-end .ze-ring2{border-color:#3ef0d880;animation:1.3s ease-out .52s both zeRing}@keyframes zeWallRise{0%{opacity:0;transform:translateY(46px)}to{opacity:.8;transform:none}}@keyframes zeRing{0%{opacity:.95;transform:scale(.2)}to{opacity:0;transform:scale(2.5)}}#zero-end h2{color:#f2e6bd;letter-spacing:.1em;margin:0;font-size:clamp(24px,4.5vw,40px);animation:1s ease-out .15s both zeTitle}#zero-end h2 span{letter-spacing:.36em;color:#7fa3b5;margin-top:8px;font-size:12px;font-weight:500;display:block}#zero-end .ze-kicker{letter-spacing:.38em;color:#8fe3ee;text-transform:uppercase;opacity:.9;font-size:12px;animation:.8s ease-out 50ms both zeRise}#zero-end p{color:#cfdde5;margin:2px 0;font-size:clamp(13px,1.8vw,17px);animation:.8s ease-out .45s both zeRise}#zero-end .en{color:#7f97a6;font-size:13px}#zero-end .ze-sub{letter-spacing:.18em;color:#9cc2c8;opacity:.85;font-size:12px}#zero-end small{color:#6c8493;margin-top:10px;font-size:12px;animation:1.2s ease-out 1.1s both zeHint}@keyframes zeTitle{0%{opacity:0;letter-spacing:.3em;transform:translateY(10px)}to{opacity:1;letter-spacing:.1em;transform:none}}@keyframes zeRise{0%{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}@keyframes zeHint{0%{opacity:0}to{opacity:1}}#zero-end .ze-gavel-wrap{justify-content:center;align-items:center;width:112px;height:108px;display:flex;position:relative}#zero-end .ze-gavel{transform-origin:60% 40%;filter:drop-shadow(0 0 16px #f2e6bd66);width:108px;height:108px;animation:.95s cubic-bezier(.2,.8,.3,1) both gavelStrike}#zero-end .ze-gavel-ring{filter:blur(2px);opacity:0;background:radial-gradient(#f2e6bd8c,#0000 70%);border-radius:50%;width:84px;height:10px;animation:.95s ease-out .42s both zeRing;position:absolute;top:76px;left:14px}#zero-end .ze-seal{letter-spacing:.18em;color:#d4453b;transform-origin:50%;background:#060a0e73;border:2px solid #d4453b;border-radius:5px;justify-content:center;align-items:center;margin-top:8px;padding:8px 12px;font-size:17px;font-weight:800;animation:.5s cubic-bezier(.2,1.35,.4,1) 1.02s both sealIn;display:inline-flex;box-shadow:0 0 18px #c8382f47}#zero-end .ze-stamp-note{letter-spacing:.3em;color:#c9a96e;opacity:.9;margin-top:-4px;font-size:11px;animation:.6s ease-out 1.2s both zeRise}#zero-end .ze-solo{letter-spacing:.18em;color:#b8d3dc;margin-top:6px;font-size:12px;animation:.7s ease-out 1.35s both zeRise}#zero-end .ze-tools{letter-spacing:.06em;color:#6f8c9a;font-size:11px;animation:.7s ease-out 1.45s both zeRise}#zero-end .ze-stats{gap:34px;margin-top:4px;animation:.7s ease-out 1.28s both zeRise;display:flex}#zero-end .ze-stat{flex-direction:column;align-items:center;gap:2px;min-width:96px;display:flex}#zero-end .ze-stat span{letter-spacing:.26em;color:#8fa9b8;font-size:10px}#zero-end .ze-stat b{color:#f2e6bd;letter-spacing:.04em;font-size:21px;font-weight:700}#zero-end .ze-stat.best b{color:#7ff0e0}#zero-end .ze-grade{letter-spacing:.14em;color:#d9c99a;margin-top:2px;font-size:12px;animation:.7s ease-out 1.32s both zeRise}#zero-end .ze-grade b{color:#ffd86a;letter-spacing:.22em;margin-right:8px;font-size:16px}#zero-end .ze-grade .nb{color:#7ff0e0;margin-left:8px}#zero-end .ze-grade .how{color:#8fa9b8;letter-spacing:.12em;margin-top:3px;font-size:10px;display:block}#zero-end .ze-grade:empty{display:none}#zero-intro .zero-credit{letter-spacing:.2em;color:#a0beccb8;text-shadow:0 1px 6px #05060a;font-size:11px}#zero-intro .zero-pitch{letter-spacing:.08em;color:#a8e6ee;text-shadow:0 1px 6px #05060a;background:#06161e8c;border:1px solid #3ef0d847;border-radius:999px;margin:2px 0 0;padding:5px 16px;font-size:12px}#zero-intro .zero-ai{letter-spacing:.04em;color:#7fa3b5d1;text-shadow:0 1px 6px #05060a;font-size:10.5px}#zero-intro .zero-best{letter-spacing:.12em;color:#f2e6bd;text-shadow:0 1px 6px #05060a;font-size:11px}#zero-intro .zero-best:empty{display:none}#zero-intro button.zero-ghost{letter-spacing:.08em;color:#cfe3ea;box-shadow:none;background:#0a18208c;border:1px solid #7fb7c661;margin-top:0;padding:7px 18px;font-size:12px}#zero-intro button.zero-ghost:hover{border-color:#6ff0e08c;transform:none;box-shadow:0 0 18px #6ff0e02e}#zero-stage-banner{z-index:8;pointer-events:none;opacity:0;color:#e6f0f5;text-align:left;background:linear-gradient(90deg,#040c1200,#040c12cc 16% 84%,#040c1200);align-items:center;gap:18px;padding:12px 34px 12px 22px;font-family:system-ui,PingFang SC,Microsoft YaHei,sans-serif;transition:opacity .55s,transform .55s;display:flex;position:fixed;top:11%;left:50%;transform:translate(-50%,-8px)}#zero-stage-banner.show{opacity:1;transform:translate(-50%)}#zero-stage-banner .zsb-seal{color:#e35a4f;writing-mode:vertical-rl;letter-spacing:.06em;background:#05080b73;border:2px solid #c8382f;border-radius:6px;flex:none;justify-content:center;align-items:center;width:56px;height:60px;font-family:KaiTi,STKaiti,Microsoft YaHei,serif;font-size:19px;font-weight:800;line-height:1.05;display:flex;box-shadow:0 0 18px #c8382f40}#zero-stage-banner .zsb-kicker{letter-spacing:.32em;color:#8fe3ee;font-size:11px}#zero-stage-banner .zsb-title{letter-spacing:.22em;color:#f2e6bd;text-shadow:0 0 20px #f2e6bd40;margin:3px 0 2px;font-family:KaiTi,STKaiti,Microsoft YaHei,serif;font-size:clamp(22px,2.5vw,30px);font-weight:700}#zero-stage-banner .zsb-sub{letter-spacing:.16em;color:#a9c8d2;font-size:12px}#zero-stage-banner .zsb-en{letter-spacing:.08em;color:#7fa3b5d1;margin-top:2px;font-size:10px;font-style:italic}#vol-panel{z-index:30;color:#cfdde5;opacity:.55;background:#081016d1;border:1px solid #7fa3b547;border-radius:10px;flex-direction:column;gap:4px;padding:8px 10px;font:12px system-ui,PingFang SC,Microsoft YaHei,sans-serif;transition:opacity .2s;display:flex;position:fixed;bottom:12px;right:12px}#vol-panel:hover{opacity:1}#zero3d-canvas{z-index:6;width:100vw;height:100vh;display:none;position:fixed;inset:0}#zero-hud{z-index:7;pointer-events:none;color:#dcf0fa;font-family:system-ui,PingFang SC,Microsoft YaHei,sans-serif;display:none;position:fixed;inset:0}#zero-hud .zh-top{position:absolute;top:18px;left:24px}#zero-hud .zh-title{letter-spacing:.04em;text-shadow:0 2px 10px #000c;font-size:20px;font-weight:700}#zero-hud .zh-sub{color:#96b9cd;text-shadow:0 1px 6px #000c;margin-top:4px;font-size:13px}#zero-hud .zh-goal{text-align:right;position:absolute;top:18px;right:24px}#zero-hud .zh-keys{color:#ffd778;text-shadow:0 2px 10px #000c;font-size:20px;font-weight:700}#zero-hud .zh-target{color:#96b9cd;text-shadow:0 1px 6px #000c;margin-top:4px;font-size:13px}#zero-hud .zh-ink{color:#8fe3ee;text-shadow:0 1px 6px #000c;margin-top:5px;font-size:12px}#zero-hud .zh-step{color:#e1f0f5;white-space:nowrap;background:#08121ae0;border:1px solid #3ef0d86b;border-radius:12px;align-items:center;gap:14px;max-width:min(660px,82vw);padding:8px 22px;font-size:13px;display:flex;position:absolute;bottom:46px;left:50%;transform:translate(-50%)}#zero-hud .zh-step span:first-child{color:#3ef0d8;font-weight:700}#zero-hud .zh-help{color:#7896a5b3;font-size:11px;position:absolute;bottom:14px;left:24px}#zero-hud .zh-watch{letter-spacing:.18em;color:#82a4b2;text-shadow:0 1px 6px #000c;align-items:center;gap:7px;font-size:10px;display:flex;position:absolute;top:74px;left:25px}#zero-hud .zh-watch:before{content:"五夜守灯";margin-right:2px}#zero-hud .zh-watch i{background:#0e1c2499;border:1px solid #ffbe6957;border-radius:50% 50% 42% 42%;width:7px;height:10px;transition:background .35s,box-shadow .35s,border-color .35s,opacity .35s}#zero-hud .zh-watch i.done{opacity:.8;background:#8f5a2b;border-color:#ffc4708c;box-shadow:0 0 8px #ffaa4638}#zero-hud .zh-watch i.now{background:#ffcf7d;border-color:#ffe4ae;box-shadow:0 0 12px #ffb450c7}#zero-hud .zh-watch.recon i{border-color:#ffdea4d9}#zero-hud .zh-recon{letter-spacing:.1em;color:#ffd592;text-shadow:0 1px 8px #000000d9;font-size:11px;display:none;position:absolute;bottom:34px;left:25px}#zero-hud .zh-recon.on{display:block}#zero-hud .zh-codex-btn{pointer-events:auto;color:#b9dbe5;letter-spacing:.08em;cursor:pointer;background:#061018ad;border:1px solid #7ec4d057;border-radius:999px;padding:6px 14px;font:12px system-ui,PingFang SC,Microsoft YaHei,sans-serif;transition:border-color .18s,color .18s,background .18s;position:absolute;top:18px;left:50%;transform:translate(-50%)}#zero-hud .zh-codex-btn:hover{color:#e8fbff;background:#091c26db;border-color:#6ff0e0b3}#zero-vignette{z-index:6;pointer-events:none;background:radial-gradient(at 50% 46%,#01050900 50%,#01050961 86%,#01040899 100%);display:none;position:fixed;inset:0}#zero-threat{z-index:6;pointer-events:none;opacity:0;will-change:opacity;background:radial-gradient(at 50% 48%,#ff406000 50%,#ff3a6047 82%,#ff2a5699 100%);position:fixed;inset:0}#zero-floats{z-index:9;pointer-events:none;position:fixed;inset:0;overflow:hidden}#zero-floats .zf{transform:translate(calc(-50% + var(--zf-dx,0vw)), calc(-50% + var(--zf-dy,0vh)));white-space:nowrap;flex-direction:column;align-items:center;gap:3px;font-family:system-ui,PingFang SC,Microsoft YaHei,sans-serif;animation:1.18s cubic-bezier(.16,.84,.32,1) forwards zfRise;display:flex;position:absolute;top:41%;left:50%}#zero-floats .zf-zh{letter-spacing:.06em;color:#e9fbff;text-shadow:0 0 14px #46e0f2c7,0 2px 8px #000000eb;font-size:20px;font-weight:800}#zero-floats .zf-big .zf-zh{letter-spacing:.1em;font-size:30px}#zero-floats .zf-sub{color:#d6ecf6f0;letter-spacing:.03em;text-shadow:0 1px 6px #000000eb;font-size:12px;font-weight:600}#zero-floats .zf[data-tone=gold] .zf-zh{color:#ffe9ae;text-shadow:0 0 18px #ffc45aeb,0 2px 8px #000000eb}#zero-floats .zf[data-tone=gold] .zf-sub{color:#ffd98a}#zero-floats .zf[data-tone=danger] .zf-zh{color:#ffb3c4;text-shadow:0 0 16px #ff5a82e0,0 2px 8px #000000eb}#zero-floats .zf[data-tone=danger] .zf-sub{color:#ffc6d2}#zero-floats .zf[data-tone=white] .zf-zh{color:#f4fbff;font-size:16px}@keyframes zfRise{0%{opacity:0;filter:blur(3px)}12%{opacity:1;filter:blur()}68%{opacity:1}to{opacity:0;filter:blur(1px);margin-top:-52px}}#zero-hud .zh-keys{transform-origin:100%}#zero-hud .zh-keys.ping{animation:.42s ease-out zhPing}@keyframes zhPing{0%{transform:scale(1)}30%{color:#fff3c4;text-shadow:0 0 18px #ffd278f2,0 2px 10px #000c;transform:scale(1.24)}to{transform:scale(1)}}#zero-codex{z-index:40;box-sizing:border-box;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);color:#dceaf0;background:#02060ad1;justify-content:center;align-items:center;padding:20px;font-family:system-ui,PingFang SC,Microsoft YaHei,sans-serif;display:none;position:fixed;inset:0}#zero-codex .cx-panel{background:linear-gradient(160deg,#0e222dfa,#050c12fc);border:1px solid #7ec4d04d;border-radius:16px;flex-direction:column;width:min(980px,95vw);max-height:min(88vh,780px);display:flex;overflow:hidden;box-shadow:0 28px 80px #000000a6,inset 0 1px #ffffff0d}#zero-codex .cx-head{background:#0610169e;border-bottom:1px solid #7ec4d029;justify-content:space-between;align-items:center;gap:12px;padding:13px 18px;display:flex}#zero-codex .cx-tabs{flex-wrap:wrap;gap:8px;display:flex}#zero-codex .cx-tabs button,#zero-codex .cx-close{font:inherit;color:#a9c8d2;cursor:pointer;background:#08141c99;border:1px solid #7ec4d042;border-radius:999px;padding:7px 14px;font-size:13px}#zero-codex .cx-tabs button.on{color:#061016;background:#e9d9a8;border-color:#e9d9a8;font-weight:700}#zero-codex .cx-tabs button:hover,#zero-codex .cx-close:hover{color:#e8fbff;border-color:#6ff0e08c}#zero-codex .cx-tabs button.on:hover{color:#061016}#zero-codex .cx-body{scrollbar-width:thin;scrollbar-color:#7ec4d06b #040c1266;padding:18px 22px 26px;overflow-y:auto}#zero-codex .cx-body::-webkit-scrollbar{width:8px}#zero-codex .cx-body::-webkit-scrollbar-track{background:#040c1280;border-radius:8px}#zero-codex .cx-body::-webkit-scrollbar-thumb{background:#7ec4d061;border-radius:8px}#zero-codex .cx-body::-webkit-scrollbar-thumb:hover{background:#7ec4d09e}#zero-codex .cx-page{display:none}#zero-codex .cx-page.on{display:block}#zero-codex .cx-intro{color:#9ebdca;max-width:800px;margin:0 0 14px;font-size:12px;line-height:1.8}#zero-codex .cx-entry{border-top:1px solid #7ec4d021;grid-template-columns:64px 1fr;gap:14px;padding:14px 0;display:grid}#zero-codex .cx-entry:first-of-type{border-top:0}#zero-codex .cx-seal{color:#e35a4f;writing-mode:vertical-rl;letter-spacing:.05em;background:#04080c80;border:2px solid #c8382f;border-radius:6px;justify-content:center;align-self:start;align-items:center;width:58px;height:60px;font-family:KaiTi,STKaiti,Microsoft YaHei,serif;font-size:20px;font-weight:800;line-height:1.05;display:flex;box-shadow:0 0 16px #c8382f2e}#zero-codex .cx-entry.current .cx-seal{box-shadow:0 0 0 2px #f2e6bd73,0 0 22px #f2e6bd38}#zero-codex .cx-main h3{letter-spacing:.12em;color:#f2e6bd;flex-wrap:wrap;align-items:baseline;gap:8px 12px;margin:0;font-family:KaiTi,STKaiti,Microsoft YaHei,serif;font-size:20px;display:flex}#zero-codex .cx-main h3 small{letter-spacing:.2em;color:#8fe3ee;font-family:system-ui,sans-serif;font-size:10px;font-weight:400}#zero-codex .cx-craft{color:#cfae6b;letter-spacing:.12em;border:1px solid #c9a45c66;border-radius:999px;margin:6px 0 8px;padding:2px 8px;font-size:11px;display:inline-block}#zero-codex .cx-craft.theme{color:#9bd6e2;border-color:#7fc4d073}#zero-codex .cx-line{color:#e8d9a9;letter-spacing:.08em;margin:0 0 6px;font-size:14px}#zero-codex .cx-zh{color:#cfe0e8;margin:0 0 5px;font-size:13px;line-height:1.8}#zero-codex .cx-en{color:#7f9faf;margin:0 0 6px;font-size:12px;line-height:1.65}#zero-codex .cx-game{color:#7fe0d4;border-left:2px solid #3ef0d866;margin:0;padding-left:9px;font-size:12px;line-height:1.7}#zero-codex .cx-solo h3{letter-spacing:.14em;color:#f2e6bd;margin:0 0 4px;font-family:KaiTi,STKaiti,Microsoft YaHei,serif;font-size:22px}#zero-codex .cx-solo h3 small{letter-spacing:.24em;color:#8fe3ee;margin-top:5px;font:10px system-ui,sans-serif;display:block}#zero-codex .cx-solo p{color:#cfe0e8;margin:8px 0;font-size:13px;line-height:1.85}#zero-codex .cx-solo .cx-rule{background:linear-gradient(90deg,#7ec4d059,#0000);height:1px;margin:14px 0}#zero-codex .cx-solo-grid{grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:10px;margin:10px 0 4px;display:grid}#zero-codex .cx-card{color:#b9d1db;background:#08141c94;border:1px solid #7ec4d029;border-radius:10px;padding:11px 13px;font-size:12px;line-height:1.7}#zero-codex .cx-card b{color:#f2e6bd;letter-spacing:.08em;margin-bottom:3px;font-size:12px;display:block}#zero-codex .cx-relic-title{letter-spacing:.12em;color:#f2e6bd;margin:15px 0 7px;font-size:13px}#zero-codex .cx-relic-title small{letter-spacing:.18em;color:#8fe3ee;margin-left:6px;font:10px system-ui,sans-serif}#zero-codex .cx-relic-grid{grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:10px;margin-bottom:4px;display:grid}#zero-codex .cx-relic{background:#08141c94;border:1px solid #7ec4d029;border-radius:10px;margin:0;overflow:hidden}#zero-codex .cx-relic img{aspect-ratio:2;object-fit:cover;background:#040a10;width:100%;height:auto;display:block}#zero-codex .cx-relic figcaption{color:#b9d1db;padding:9px 12px 10px;font-size:12px;line-height:1.7}#zero-codex .cx-relic figcaption b{color:#f2e6bd;letter-spacing:.08em;margin-bottom:2px;font-size:13px;display:block}#zero-codex .cx-disclosure{color:#a9c8d2;border:1px dashed #7ec4d047;border-radius:10px;margin-top:12px;padding:11px 13px;font-size:12px;line-height:1.75}@media (width<=640px){#zero-codex .cx-entry{grid-template-columns:46px 1fr;gap:10px}#zero-codex .cx-seal{width:44px;height:48px;font-size:15px}#zero-hud .zh-codex-btn{top:72px}}#vol-panel label{white-space:nowrap;align-items:center;gap:6px;display:flex}#vol-panel input[type=range]{accent-color:#f2e6bd;width:84px}</style>
+    <script type="module" crossorigin src="./assets/index-UBPEaNVo.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-DI-_6jkS.css">
+  </head>
+  <body>
+    <canvas id="game"></canvas>
+    <div id="zero-opening" aria-hidden="true">
+      <div class="zo-wash"></div>
+      <svg class="zo-brush" viewBox="0 0 1200 180" preserveAspectRatio="none">
+        <path d="M40 122 C 210 62, 360 138, 560 96 S 900 54, 1160 108" stroke-width="7" />
+        <path class="zo-brush-thin" d="M90 140 C 330 102, 520 152, 760 118 S 1010 98, 1120 116" />
+      </svg>
+      <div class="zo-drops"><i></i><i></i><i></i><i></i><i></i></div>
+      <div class="zo-title">第一笔</div>
+      <div class="zo-sub">落笔成墙 · 以墨筑城</div>
+      <div class="zo-seal">筑城</div>
+    </div>
+    <div id="zero-intro" role="dialog" aria-label="第零章开场">
+      <div class="en">Wallwright · Chapter Zero</div>
+      <h1>第零章 · 墨未干时</h1>
+      <p>城墙还没写下第一笔。</p>
+      <p>那时，猎手只是沿着旧路巡行；</p>
+      <p>而你会画出一堵墙，阻挡它——也阻挡你自己。</p>
+      <p class="enbody">The city has not yet drawn its first line. The hunters still walk their old routes;<br/>and you are about to draw a wall that stops them — and you.</p>
+      <p class="zero-pitch">5 间房 · 单局约 5–8 分钟 · 走过的路会凝成墙：挡住猎手，也挡住你自己</p>
+      <button id="zero-start" type="button">开始描下第一笔 / Draw the first line</button>
+      <label id="zero-guided-wrap" title="新手引导会显示每一步的动作提示；标准模式只保留目标栏"><input id="zero-guided" type="checkbox" checked /> 新手引导 Guided（取消勾选 = 标准模式 Standard）</label>
+      <button id="zero-codex-btn" type="button" class="zero-ghost">打开卷宗 · 墨谱与创作手记 / Codex</button>
+      <div class="zero-best" id="zero-best"></div>
+      <div class="zero-credit">SOLO-MADE · 一人完成 设计 / 程序 / 关卡 / 文字 / 3D 场景 / 声音</div>
+      <div class="zero-ai">AI 参与：Tripo Studio 文生 3D（8 模型）· WorkBuddy × MiniMax-M4 协助 4 件程序化墨玉 GLB · 其余程序与配乐为自写</div>
+      <small>点击任意处开始 · 按 Enter 也可以</small>
+    </div>
+    <div id="zero-stage-banner" aria-live="polite"></div>
+    <div id="zero-codex" role="dialog" aria-label="卷宗：墨谱与创作手记">
+      <div class="cx-panel">
+        <div class="cx-head">
+          <div class="cx-tabs">
+            <button type="button" data-cx-tab="codex" class="on">墨谱 · 三工两题 / Codex</button>
+            <button type="button" data-cx-tab="solo">创作手记 · Solo Note</button>
+          </div>
+          <button type="button" class="cx-close" id="zero-codex-close">关闭 ×</button>
+        </div>
+        <div class="cx-body">
+          <section class="cx-page on" data-cx-page="codex">
+            <p class="cx-intro">《墨谱》五记中，前三记对应可考的传统营造（墨斗放线、版筑夯土、错缝砌筑），后两记「守而有度」「第一堵墙」是从回廊与合城提炼的主题命题，并非古代工序名。它们不是通关规则，而是这一章想留下的文化记忆：<br/>Of the five entries, the first three draw on documented building crafts—ink-line snapping, rammed earth, and staggered brickwork—while the last two are themes of Chapter Zero, not names of ancient crafts. They are not rules to memorise, but the cultural memory this chapter hopes to leave behind.</p>
+            <article class="cx-entry" data-cx-stage="0">
+              <div class="cx-seal">起稿</div>
+              <div class="cx-main">
+                <h3>墨斗弹线 <small>I · THE SNAP OF THE INK LINE</small></h3>
+                <span class="cx-craft">传统营造 · 墨斗放线</span>
+                <p class="cx-line">墨落一线，木上成直</p>
+                <p class="cx-zh">墨斗是木作与营造放线的老工具：线绳饱蘸墨汁，两端拉紧，一提一弹，木上便留下一条笔直的墨线。城墙、门楼、梁柱，都从这条不肯弯的线开始。</p>
+                <p class="cx-en">The modou ink marker is a traditional carpenter's snap-line: a cord soaked in ink is pulled taut and plucked, leaving a straight line on wood. Walls, gates and beams all begin with that unyielding line.</p>
+                <p class="cx-game">第一间：你画下的第一道光痕，就是这条线。</p>
+              </div>
+            </article>
+            <article class="cx-entry" data-cx-stage="1">
+              <div class="cx-seal">版筑</div>
+              <div class="cx-main">
+                <h3>夯土成墙 <small>II · RAMMED EARTH, BLOW BY BLOW</small></h3>
+                <span class="cx-craft">传统营造 · 版筑夯土</span>
+                <p class="cx-line">一版一杵，墙从力里长出来</p>
+                <p class="cx-zh">古法筑墙，先在两侧立起木板为“版”，中间填土，再以木杵层层夯实，称为“版筑”。《孟子·告子下》里说傅说曾“举于版筑之间”——墙，是一杵一杵夯出来的。</p>
+                <p class="cx-en">In traditional rammed-earth construction, timber boards are set on both sides, earth is filled between them, and each layer is pounded firm with a rammer. Mencius records that Fu Yue rose from among wall-builders: a wall is made blow by blow.</p>
+                <p class="cx-game">第二间：追猎者贴得越近，越要先把一截墙夯在它面前。</p>
+              </div>
+            </article>
+            <article class="cx-entry" data-cx-stage="2">
+              <div class="cx-seal">错缝</div>
+              <div class="cx-main">
+                <h3>错缝砌筑 <small>III · STAGGERED BRICKWORK</small></h3>
+                <span class="cx-craft">传统营造 · 砌砖错缝（俗称“砖砖相咬”）</span>
+                <p class="cx-line">缝错一寸，墙稳一丈</p>
+                <p class="cx-zh">砌砖讲“错缝”，民间也常说“砖砖相咬”：上下两层的竖缝错开，砖与砖才能互相咬住，把力传到整堵墙。若把竖缝砌成一条直线，墙反而容易从那条缝上裂开。</p>
+                <p class="cx-en">Brickwork staggers its vertical joints from course to course—sometimes called “bricks that hold each other” in Chinese—so each brick locks into its neighbors and shares the load. If the joints line up into one seam, the wall can split along it.</p>
+                <p class="cx-game">第三间：两条巡逻线一横一纵，也会在错身的空隙里露出破绽。</p>
+              </div>
+            </article>
+            <article class="cx-entry" data-cx-stage="3">
+              <div class="cx-seal">回廊</div>
+              <div class="cx-main">
+                <h3>守而有度 <small>IV · THE CORRIDOR KEEPS A WAY BACK</small></h3>
+                <span class="cx-craft theme">主题命题 · 回廊留路</span>
+                <p class="cx-line">廊转处，留一步回身</p>
+                <p class="cx-zh">这不是古代工序名，而是从第四间“回廊”与墨量上限里提炼的主题命题。传统院落以回廊连接门、厅与庭院：廊既是通路，也是缓冲。真正的守，不是把所有路都堵死，而是知道哪一处该绕、哪一处该留。</p>
+                <p class="cx-en">This is not the name of an ancient craft, but a theme drawn from the fourth room, the Cloister, and its ink budget. In a traditional courtyard, covered corridors link gates, halls and yards. A corridor is both passage and pause. To guard well is not to wall off every way, but to know where to turn—and where to leave a way back.</p>
+                <p class="cx-game">第四间：四把钥匙藏在四角；别在回廊里把退路封死。</p>
+              </div>
+            </article>
+            <article class="cx-entry" data-cx-stage="4">
+              <div class="cx-seal">合城</div>
+              <div class="cx-main">
+                <h3>第一堵墙 <small>V · THE FIRST WALL OF A CITY</small></h3>
+                <span class="cx-craft theme">主题命题 · 合城守夜</span>
+                <p class="cx-line">一墙既立，百墙有基</p>
+                <p class="cx-zh">这一条是《第零章》的主题命题；鸱吻、石狮、更鼓、碑刻为创作意象，不作考古复原。城门落钉，城才成城。门楼正脊两端的鸱吻衔住屋脊，水际的墨色石狮守住门槛；左墙脚更鼓记夜，右墙脚碑刻记下第一笔。一座城的记忆，往往从一段最不起眼的墙开始：它挡住风、留下路，也让后来的人知道，这里曾经有人守过夜。</p>
+                <p class="cx-en">This final entry is a theme of Chapter Zero; the chiwen, stone lions, watch drum and stele are creative motifs, not archaeological reconstructions. When the gate is studded and shut, a city becomes a city. Chiwen grip the ridge ends, ink-jade lions keep the threshold by the water, a watch drum counts the night at the left wall, and a stele records the first stroke at the right. Its memory often begins with one unremarkable wall—it holds back the wind, keeps a road open, and tells those who come later that someone once kept watch here.</p>
+                <p class="cx-game">第五间：第一堵墙立住之后，才有后面十二道墙的故事。</p>
+              </div>
+            </article>
+          </section>
+          <section class="cx-page cx-solo" data-cx-page="solo">
+            <h3>一人一作，五夜筑城<small>ONE DEVELOPER · A CHAPTER BUILT ALONE</small></h3>
+            <p>《Wallwright》原本是一个关于“画墙”的游戏：十二道墙，十二次取舍。第零章是我为它补写的开端，也是这次比赛期间新增的独立前传：五间房、两条新规则、一座月夜城楼、一场“第一笔”的开场与落槌的结尾。</p>
+            <p>做的过程很像版筑：没有人替你夯下一杵。每一间房、每一条规则、每一句英文、每一次镜头和色温的调整，都是自己一杵一杵试出来的。墙挡住猎手，也挡住自己——这大概也是单人做游戏最真实的隐喻。</p>
+            <div class="cx-rule"></div>
+            <div class="cx-solo-grid">
+              <div class="cx-card"><b>设计 / 程序 / 关卡</b>玩法规则、5 间房布局、巡逻与追猎 AI、墨量系统、湿墙碰撞、`F` 观巡巡路读图层、五夜守灯进度、触控/键盘输入、引导与 HUD、测试脚本与回归验证。</div>
+              <div class="cx-card"><b>文字 / 视觉 / UI</b>中英双语题记与卷宗、开场“第一笔”与结尾“落槌·盖印”、朱印与匾额字体、界面层级、封面与截图。</div>
+              <div class="cx-card"><b>3D 场景整合</b>Three.js 月夜城楼、墨砖墙、水面与雨雾、灯光、月相与粒子反馈；Tripo 模型的比例、材质、动画与描边，以及 WorkBuddy/MiniMax M4 协助生成的鸱吻、石狮、更鼓、碑刻四件程序化墨玉资产的材质、比例、灯位与更鼓脉冲，都由我逐项调校。</div>
+              <div class="cx-card"><b>声音 / 配乐</b>原版 Wallwright 钢琴配乐与“玩家即琴键”的步音设计完整保留；法槌、落印、墨滴与切房音效由 Web Audio 实时合成，换房时以两记低频更鼓与五夜守灯同步。</div>
+            </div>
+            <div class="cx-relic-title">墨物图鉴 · 屋脊与水际的四件小守夜<small>INK RELICS</small></div>
+            <div class="cx-relic-grid">
+              <figure class="cx-relic">
+                <img src="./relics/chiwen_preview.png" alt="墨玉鸱吻低多边形预览：C 形卷尾、暖金勾边，坐在方形基座上" />
+                <figcaption><b>鸱吻 · 吞墨守脊</b>C 形卷尾咬住城楼正脊两端，冷墨青黑配一线暖金：朝月看像一勾未干的墨，背月看像一枚镇纸。它不参与碰撞，只替这座城守住最高的一条线。</figcaption>
+              </figure>
+              <figure class="cx-relic">
+                <img src="./relics/stone_lion_preview.png" alt="墨色石狮低多边形预览：圆鬃、铃铛、绣球与须弥座，带暖金边" />
+                <figcaption><b>墨色石狮 · 水际守门</b>圆鬃、铃铛、绣球，一左一右蹲在城楼前的须弥座上，由一盏暖灯从下照起。它不拦路，只负责让走过雨夜的人相信：门槛后面真有城。</figcaption>
+              </figure>
+              <figure class="cx-relic">
+                <img src="./relics/watch_drum_preview.png" alt="墨玉更鼓低多边形预览：鼓面同心金环与十二颗金钉、卷云鼓托、斜靠鼓槌与墨石金边矮座" />
+                <figcaption><b>墨玉更鼓 · 五夜记更</b>鼓面朝外，两圈同心金环与十二颗金钉收向中心，鼓槌斜靠架侧。它立在城门左墙脚，每换一间房敲两下——不进原版钢琴的旋律，只垫一记守夜的低频，与左上五夜守灯一起往前推进一步。</figcaption>
+              </figure>
+              <figure class="cx-relic">
+                <img src="./relics/stele_preview.png" alt="墨玉碑刻低多边形预览：圆首金线卷云碑额、自左上扫下的金色飞白笔锋、空方印与两层须弥座" />
+                <figcaption><b>墨玉碑刻 · 第一笔</b>圆首碑额以金线卷云衔住宝珠，碑面一道金色飞白自左上扫下，左下角留一方空印。它把这一章的名字刻在城门右墙脚：一堵墙，一座城，都从第一笔开始。</figcaption>
+              </figure>
+            </div>
+            <div class="cx-disclosure">
+              <b style="color:#f2e6bd">工具披露 · Tools &amp; Attribution</b><br/>
+              <span style="color:#f2e6bd">资产来源速览：</span>Tripo Studio 8 个模型 / 9 个 GLB · WorkBuddy × MiniMax M4 协助 4 件程序化 GLB（非神经网络 3D 生成） · Three.js 场景、装置与 UI 程序化生成。<br/>
+              3D 模型 · Tripo Studio：8 个模型 / 9 个 GLB 文件（墨客、巡逻者、追猎者、如意钥匙、墨墙块、法庭之门、法槌、审判台+章节台）；全部生成记录与 UUID 见 <code>tripo-evidence.md</code>。<br/>
+              3D 模型 · WorkBuddy 网页版 × MiniMax M4：4 个程序化 GLB（城楼正脊两端「墨脊兽·鸱吻」<code>chiwen.glb</code>、水际守门「墨色石狮」<code>stone_lion.glb</code>、左墙脚「墨玉更鼓」<code>watch_drum.glb</code>、右墙脚「墨玉碑刻·第一笔」<code>stele.glb</code>）。在 WorkBuddy「3D 建模与生成专家」中选用 MiniMax-M4 后，专家说明该会话没有现成 3D 生成工具，改用 Python + trimesh 编写程序化建模脚本并多轮预览自检；两轮分别用时 6 分 46 秒与 4 分 24 秒、本轮 80.58 积分（均未充值）。因此如实归类为“MiniMax M4 协助编写的程序化几何资产”，不是神经网络 text-to-3D 生成。证据见 <code>workbuddy-evidence.md</code>。<br/>
+              程序化 3D · Three.js：城楼、角楼、垛口城墙、墨砖墙、鸱吻正脊梁、石狮须弥座、更鼓与碑刻的墨石金边矮座、六角宫灯、满月、水面、雨丝、薄雾、墨尘与全部 UI 图形由代码与 Canvas 贴图生成。<br/>
+              音乐与音效：全部由 Web Audio API 程序化合成；原版 Wallwright 钢琴曲谱保留，未替换、未采样任何第三方音乐。<br/>
+              引擎与框架：Three.js / Vite / TypeScript；原版 12 关 2D 代码仅作为起点与配乐来源，未被修改。<br/>
+              代码与文字协作：AI 编程助手参与排错与文案润色；以上三类 3D 资产分开记录、互不冒充。
+            </div>
+          </section>
+        </div>
+      </div>
+    </div>
+    <div id="vol-panel" aria-label="音量设置">
+      <label>总音量 <input id="vol-master" type="range" min="0" max="100" value="62" /></label>
+      <label>音乐 <input id="vol-music" type="range" min="0" max="100" value="72" /></label>
+      <label>音效 <input id="vol-sfx" type="range" min="0" max="100" value="100" /></label>
+    </div>
+    <div id="zero-end" role="dialog" aria-label="第零章结尾">
+      <div class="ze-bg"></div>
+      <div class="ze-ring"></div>
+      <div class="ze-ring2"></div>
+      <div class="ze-kicker">Chapter Zero · Closed</div>
+      <div class="ze-gavel-wrap">
+        <svg class="ze-gavel" viewBox="0 0 64 64" aria-hidden="true">
+          <g fill="none" stroke="#f2e6bd" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="10" y="14" width="30" height="16" rx="3" fill="#8a6a20" fill-opacity=".35" transform="rotate(-18 25 22)"/>
+            <line x1="30" y1="30" x2="50" y2="54"/>
+          </g>
+          <line x1="8" y1="54" x2="30" y2="54" stroke="#7fa3b5" stroke-width="3" stroke-linecap="round" opacity=".7"/>
+        </svg>
+        <div class="ze-gavel-ring"></div>
+      </div>
+      <h2>第零章 · 完<span>CHAPTER ZERO · END</span></h2>
+      <p class="ze-sub">落槌为契 · 五间守夜 · 一城初立</p>
+      <p>第一堵墙已经画下。城墙，从这一笔开始。</p>
+      <p class="en">The first wall is drawn. The city begins with this line.</p>
+      <div class="ze-seal">墨未干</div>
+      <div class="ze-stamp-note">第一笔 · 入册</div>
+      <div class="ze-stats" aria-label="本局成绩">
+        <div class="ze-stat"><span>单局用时</span><b id="ze-time">—</b></div>
+        <div class="ze-stat"><span>失手次数</span><b id="ze-deaths">0</b></div>
+        <div class="ze-stat best"><span>个人最佳</span><b id="ze-best">—</b></div>
+      </div>
+      <div class="ze-grade" id="ze-grade" aria-live="polite"></div>
+      <p class="ze-solo">一人一作 · 设计 / 程序 / 关卡 / 文字 / 3D 整合 / 声音</p>
+      <div class="ze-tools">3D 资产：Tripo Studio（8 模型） · WorkBuddy/MiniMax M4 协助 4 件程序化墨玉 GLB · 场景与配乐：Three.js / Web Audio 程序化</div>
+      <small>点击任意处重新开始 · Click to replay</small>
+    </div>
+  </body>
+</html>
